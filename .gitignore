@@ -1,0 +1,19 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Never publish internal / research / source material
+research-*.md
+*RFP*.pdf
+*.pdf
+apps/
+packages/
+docker/
+graphify-out/
+node_modules/
+*.prisma
+.env
+.env.*

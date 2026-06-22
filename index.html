@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRA LMS Proposal — Increments Inc.</title>
+<meta name="description" content="Proposal for the Design, Development & Deployment of a Bilingual Educational Content System — Increments Inc. for British Royal Academy.">
+<style>
+  /* ============================================================
+     BRA LMS Proposal — "Royal Charter"
+     Pure static HTML/CSS. No external fonts, JS, or build step.
+     GitHub Pages safe. Print-ready.
+     ============================================================ */
+  :root{
+    --royal:#8B1E2D;        /* BRA logo red */
+    --royal-deep:#6E1623;
+    --gold:#C9A227;
+    --gold-soft:#E7D9A6;
+    --ink:#1A1A1A;
+    --ink-soft:#41454c;
+    --muted:#6b7079;
+    --line:#e4e4e7;
+    --line-soft:#efeff1;
+    --bg:#ffffff;
+    --bg-tint:#faf8f5;
+    --bg-royal-tint:#f7eef0;
+    --maxw:920px;
+    --serif:Georgia,"Times New Roman","Iowan Old Style",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover{
+    background:linear-gradient(160deg,var(--royal-deep) 0%,var(--royal) 60%,#a3283a 100%);
+    color:#fff;padding:96px 32px 88px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cover::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% -10%,rgba(201,162,39,.28),transparent 55%);
+    pointer-events:none;
+  }
+  .crown{
+    width:128px;height:128px;object-fit:contain;margin:0 auto 20px;display:block;
+    background:#fff;border-radius:16px;padding:14px;
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.35);
+  }
+  .cover .kicker{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-soft);margin:0 0 22px;font-weight:600;
+  }
+  .cover h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(28px,5vw,46px);
+    line-height:1.18;margin:0 auto 18px;max-width:780px;position:relative;
+  }
+  .cover .sub{font-size:17px;color:rgba(255,255,255,.9);margin:0 auto;max-width:560px;}
+  .cover .rule{width:64px;height:3px;background:var(--gold);margin:26px auto;border-radius:2px;}
+  .cover .for{
+    font-size:12px;color:var(--gold-soft);margin:22px auto 0;
+    letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    padding-top:18px;border-top:1px solid rgba(231,217,166,.3);
+    max-width:620px;display:inline-block;line-height:2;text-align:center;
+  }
+  .cover .for strong{color:#fff;font-weight:700;}
+
+  /* ---------- Meta strip ---------- */
+  .meta{
+    max-width:var(--maxw);margin:-40px auto 0;background:#fff;position:relative;z-index:2;
+    border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 14px 40px -22px rgba(110,22,35,.5);
+    padding:24px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 36px;
+  }
+  .meta div{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--line-soft);}
+  .meta dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  .meta dd{margin:0;font-size:15px;font-weight:500;color:var(--ink);}
+
+  /* ---------- Layout ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:56px 32px 40px;}
+  section{margin:0 0 14px;padding:34px 0;border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:0 0 18px;}
+  .sec-num{
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);
+    min-width:34px;border-right:2px solid var(--gold-soft);padding-right:14px;line-height:1.4;
+    flex-shrink:0;
+  }
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.4vw,29px);line-height:1.25;margin:0;color:var(--royal-deep);}
+  h3{font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--ink);margin:30px 0 10px;}
+  h3 .h3-num{color:var(--gold);font-family:var(--serif);margin-right:6px;}
+  p{margin:0 0 14px;color:var(--ink-soft);}
+  strong{color:var(--ink);}
+  a{color:var(--royal);text-decoration:none;border-bottom:1px solid var(--gold-soft);}
+  a:hover{border-bottom-color:var(--gold);}
+
+  ul{margin:0 0 16px;padding-left:0;list-style:none;}
+  ul li{position:relative;padding-left:22px;margin-bottom:8px;color:var(--ink-soft);}
+  ul li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:6px;background:var(--gold);border-radius:50%;}
+  ul li strong{color:var(--ink);}
+
+  /* ---------- Tables ---------- */
+  .tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:460px;}
+  th{
+    background:var(--bg-royal-tint);color:var(--royal-deep);text-align:left;
+    font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+    padding:11px 16px;border-bottom:2px solid var(--gold-soft);
+  }
+  td{padding:11px 16px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--bg-tint);}
+  td strong{color:var(--ink);}
+  .total-row td{background:var(--bg-royal-tint)!important;color:var(--royal-deep);font-weight:700;border-top:2px solid var(--gold-soft);}
+
+  /* ---------- Callouts / notes ---------- */
+  .note{
+    background:var(--bg-tint);border-left:3px solid var(--gold);
+    padding:14px 18px;margin:0 0 18px;font-size:14px;color:var(--ink-soft);border-radius:0 8px 8px 0;
+  }
+  .note strong{color:var(--royal-deep);}
+
+  /* ---------- Pillars (exec summary) ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+  .pillar{border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;background:#fff;}
+  .pillar h4{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--royal);}
+  .pillar p{font-size:13.5px;margin:0;}
+
+  /* ---------- TOC ---------- */
+  .toc{columns:2;column-gap:40px;margin:6px 0 0;}
+  .toc a{display:block;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;color:var(--ink-soft);}
+  .toc a:hover{color:var(--royal);}
+  .toc a span{color:var(--gold);font-family:var(--serif);font-weight:700;margin-right:10px;}
+
+  /* ---------- ASCII diagram ---------- */
+  pre{
+    background:#1a1116;color:#f0e6da;border:1px solid var(--royal-deep);border-radius:10px;
+    padding:20px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;margin:0 0 18px;
+  }
+
+  /* ---------- Featured reference (Abwaab) ---------- */
+  .feature{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;
+    box-shadow:0 10px 30px -24px rgba(110,22,35,.55);
+  }
+  .feature-head{
+    background:var(--bg-royal-tint);padding:16px 20px;border-bottom:1px solid var(--gold-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .feature-head .ft-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--royal-deep);}
+  .feature-head .ft-tag{
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    color:#fff;background:var(--gold);padding:4px 10px;border-radius:20px;white-space:nowrap;
+  }
+  .feature-body{padding:20px;}
+  .feature-body .lead{margin:0 0 18px;font-size:14.5px;}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px;}
+  .stat{background:var(--bg-tint);border:1px solid var(--line-soft);border-radius:10px;padding:14px 12px;text-align:center;}
+  .stat .num{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--royal);line-height:1.1;}
+  .stat .lbl{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.02em;}
+
+  .barchart{margin:0 0 6px;}
+  .barchart .bc-title{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px;}
+  .bar-row{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:12px;margin-bottom:10px;}
+  .bar-row .bl{font-size:13px;color:var(--ink-soft);}
+  .bar-track{background:var(--line-soft);border-radius:6px;height:22px;position:relative;overflow:hidden;}
+  .bar-fill{
+    height:100%;background:linear-gradient(90deg,var(--royal),#a3283a);border-radius:6px;
+    display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+    color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;min-width:fit-content;
+  }
+
+  .techtags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;}
+  .techtags .tt{
+    font-size:11.5px;font-weight:600;color:var(--royal-deep);background:var(--bg-royal-tint);
+    border:1px solid var(--gold-soft);border-radius:6px;padding:4px 10px;
+  }
+  .feature-foot{
+    font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line-soft);
+    margin-top:16px;padding-top:14px;
+  }
+  .feature-foot em{color:var(--muted);}
+
+  /* ---------- Testimonial ---------- */
+  .quote{
+    position:relative;background:var(--bg-royal-tint);border:1px solid var(--gold-soft);
+    border-radius:12px;padding:24px 26px 22px;margin:0 0 20px;
+  }
+  .quote::before{
+    content:"\201C";position:absolute;top:-6px;left:16px;font-family:var(--serif);
+    font-size:64px;line-height:1;color:var(--gold);opacity:.55;
+  }
+  .quote p{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--ink);margin:0 0 14px;line-height:1.6;position:relative;}
+  .quote .by{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--gold-soft);padding-top:12px;}
+  .quote .by .nm{font-weight:700;color:var(--royal-deep);font-size:14px;}
+  .quote .by .rl{font-size:12.5px;color:var(--muted);}
+
+  /* ---------- Cover letter signature ---------- */
+  .sig{margin-top:22px;}
+  .sig .name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--royal-deep);}
+  .sig .role{font-size:13.5px;color:var(--muted);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--royal-deep);color:rgba(255,255,255,.82);text-align:center;
+    padding:30px 32px;font-size:13px;margin-top:30px;
+  }
+  footer .crown-sm{width:auto;height:40px;object-fit:contain;display:block;margin:0 auto 12px;background:#fff;border-radius:8px;padding:6px 10px;}
+  footer a{color:var(--gold-soft);border:none;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:680px){
+    .meta{grid-template-columns:1fr;margin-top:-24px;}
+    .pillars{grid-template-columns:1fr;}
+    .toc{columns:1;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .bar-row{grid-template-columns:96px 1fr;gap:8px;}
+    .sec-head{gap:10px;}
+    main{padding:40px 20px 30px;}
+    .cover{padding:64px 22px 70px;}
+  }
+
+  /* ---------- Print / PDF ---------- */
+  @media print{
+    body{font-size:11pt;}
+    .cover{background:var(--royal)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .meta{box-shadow:none;margin-top:18px;page-break-inside:avoid;}
+    section{page-break-inside:avoid;border-top:1px solid #ccc;}
+    th,.total-row td,.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .feature,.feature-head,.stat,.bar-fill,.ft-tag,.techtags .tt{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .feature{page-break-inside:avoid;}
+    pre{font-size:8pt;background:#1a1116!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    a{border:none;color:var(--royal);}
+    footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img class="crown" src="bra-logo.png" alt="British Royal Academy logo">
+
+  <p class="kicker">System Development Proposal &middot; RFP V1.0</p>
+  <h1>Bilingual Educational Content System</h1>
+  <div class="rule"></div>
+  <p class="sub">A secure, scalable, bilingual learning platform for learners, instructors, and administrators.</p>
+  <p class="for">Prepared for <strong>British Royal Academy (BRA) Training Institute</strong><br>by <strong>Increments Inc.</strong></p>
+</header>
+
+<dl class="meta">
+  <div><dt>Prepared for</dt><dd>British Royal Academy Training Institute</dd></div>
+  <div><dt>Prepared by</dt><dd>Increments Inc.</dd></div>
+  <div><dt>In response to</dt><dd>BRA RFP — Educational Content Solution, V1.0 (17/06/2026)</dd></div>
+  <div><dt>Submission date</dt><dd>22 June 2026</dd></div>
+  <div><dt>Proposal version</dt><dd>V1.0</dd></div>
+  <div><dt>Submitted to</dt><dd>br.royal.academy@gmail.com</dd></div>
+  <div><dt>Contact</dt><dd>MD. Shafiqul Islam, CEO — ceo@incrementsinc.com</dd></div>
+  <div><dt>Confidentiality</dt><dd>Strictly confidential — per RFP §7</dd></div>
+</dl>
+
+<main>
+
+  <!-- COVER LETTER -->
+  <section id="cover-letter">
+    <div class="sec-head"><h2>Cover Letter</h2></div>
+    <p>Dear British Royal Academy Evaluation Committee,</p>
+    <p>Increments Inc. is pleased to submit this proposal in response to your Request for Proposal (RFP V1.0) for the design, development, and deployment of a bilingual (Arabic / English) Educational Content System, comprising a Learner Mobile Application and a comprehensive supporting Admin Console.</p>
+    <p>We have studied the RFP in detail and have already invested significant pre-engagement effort in understanding your existing mobile application, the referenced prototype, and the operational model of an educational institution serving the Gulf region. As a product studio with <strong>14+ years of experience, 300+ products shipped, and a flagship EdTech delivery (Abwaab) serving 2M+ students across the MENA/GCC region</strong> — including Saudi Arabia and Oman — we are confident we can deliver a secure, scalable, and user-centric platform that meets your modern educational and administrative requirements.</p>
+    <p>This proposal follows the structure prescribed in Section 5 of your RFP and addresses every functional, performance, and security expectation stated therein. We acknowledge that the detailed Requirements for Development (RFD) will be shared with shortlisted vendors following execution of an NDA, and we are fully prepared to sign such an agreement and refine this proposal accordingly during the evaluation and execution phases.</p>
+    <p>We treat all information in your RFP as strictly confidential, in accordance with Section 7.</p>
+    <div class="sig">
+      <p style="margin:0 0 2px;">Respectfully submitted,</p>
+      <div class="name">MD. Shafiqul Islam</div>
+      <div class="role">Chief Executive Officer, Increments Inc. &middot; ceo@incrementsinc.com</div>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <section id="toc">
+    <div class="sec-head"><h2>Contents</h2></div>
+    <nav class="toc">
+      <a href="#s1"><span>1</span>Executive Summary</a>
+      <a href="#s2"><span>2</span>Company Profile</a>
+      <a href="#s3"><span>3</span>Technical Approach &amp; Technologies</a>
+      <a href="#s4"><span>4</span>Project Governance</a>
+      <a href="#s5"><span>5</span>Implementation Methodology</a>
+      <a href="#s6"><span>6</span>Project Plan</a>
+      <a href="#s7"><span>7</span>Team Structure</a>
+      <a href="#s8"><span>8</span>Vendor Responsibilities</a>
+      <a href="#s9"><span>9</span>Client Responsibilities</a>
+      <a href="#s10"><span>10</span>Deliverables</a>
+      <a href="#s11"><span>11</span>UAT &amp; Acceptance Methodology</a>
+      <a href="#s12"><span>12</span>Services Pricing &amp; Payment Terms</a>
+      <a href="#s13"><span>13</span>Free Support &amp; Maintenance Costing</a>
+      <a href="#s14"><span>14</span>Compliance &amp; Confidentiality</a>
+      <a href="#sa"><span>A</span>RFP Compliance Traceability</a>
+      <a href="#sb"><span>B</span>System Architecture Overview</a>
+    </nav>
+  </section>
+
+  <!-- 1 EXEC SUMMARY -->
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Executive Summary</h2></div>
+    <p>British Royal Academy requires a modern replacement for its current learning platform: a <strong>bilingual (Arabic RTL / English LTR) native mobile application</strong> for learners and a <strong>responsive, role-based Admin Console</strong> to manage the full educational and commercial operation — universities, courses, instructors, learners, orders, installment payments, coordinators, and marketing.</p>
+    <p>Increments Inc. proposes to deliver exactly this, built on three guiding commitments derived directly from your RFP:</p>
+    <div class="pillars">
+      <div class="pillar"><h4>Compliance</h4><p>Every hard requirement is a binding acceptance criterion: ≤45 MB package, ≤2 s cold launch, iOS 13+/Android 8+ with tablet support, dynamic language toggle without losing screen state, token-based API encryption, gated content.</p></div>
+      <div class="pillar"><h4>Security</h4><p>JWT API encryption, OTP via SMS/WhatsApp, biometric sign-in (Face ID / Touch ID on iOS, fingerprint / face unlock on Android), device-association limits, RBAC, encrypted storage, soft-delete, and a complete audit trail — designed in, not bolted on.</p></div>
+      <div class="pillar"><h4>Continuity</h4><p>Your existing VdoCipher video library is retained as mandated; a phased, parallel-run migration of your App Store / Play presence to business accounts (incl. D-U-N-S) with zero disruption to active learners.</p></div>
+    </div>
+    <p>Our approach is research-led. Before writing this proposal we completed a full analysis of the RFP, your existing app, the referenced prototype, the target data model (a 74-model enterprise schema), the full API surface (222 endpoints across 16 modules), and the end-to-end system architecture. This means we begin the engagement with a validated technical foundation rather than a blank page — reducing risk and accelerating delivery.</p>
+    <p>We commit to a minimum system availability of <strong>99.5%</strong>, complete editable documentation, full source-code and access handover, training, and a free warranty period followed by a clearly costed ongoing support and maintenance plan.</p>
+  </section>
+
+  <!-- 2 COMPANY -->
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Company Profile</h2></div>
+    <p><strong>Increments Inc.</strong> is a product studio and software development agency headquartered in <strong>Dhaka, Bangladesh</strong>, with regional offices in <strong>Dubai, UAE</strong> and <strong>Selangor, Malaysia</strong>, and US (Delaware) contracting jurisdiction. We design, build, and ship full-stack web and mobile products for startups and enterprises worldwide.</p>
+    <div class="tw"><table>
+      <tbody>
+        <tr><td><strong>Positioning</strong></td><td>"We Build. You Scale." — full-stack web &amp; mobile product studio</td></tr>
+        <tr><td><strong>Experience</strong></td><td>14+ years</td></tr>
+        <tr><td><strong>Products shipped</strong></td><td>300+</td></tr>
+        <tr><td><strong>Primary HQ</strong></td><td>23 Gareeb-e-Newaz Ave, Sector 13, Uttara, Dhaka 1230, Bangladesh</td></tr>
+        <tr><td><strong>Regional office (UAE)</strong></td><td>Sheikh Zayed Rd, Al Wasl, Dubai, UAE</td></tr>
+        <tr><td><strong>Regional office (Malaysia)</strong></td><td>2-1, 1st Floor, Jalan 7/1G-1, Seksyen 7, Bandar Baru Bangi, Selangor</td></tr>
+        <tr><td><strong>Memberships</strong></td><td>BASIS Member, ISOC (Internet Society) Member</td></tr>
+        <tr><td><strong>Domains</strong></td><td>EdTech, FinTech, HealthTech, Sports, E-Commerce, Enterprise, SaaS</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="h3-num">2.1</span>Why Increments Inc. is the Right Partner for BRA</h3>
+    <ul>
+      <li><strong>Direct EdTech &amp; e-learning pedigree</strong> — see references below.</li>
+      <li><strong>GCC/MENA regional experience</strong> — delivered platforms localized and curriculum-aligned for Saudi Arabia, Oman, Jordan, Egypt, Iraq, and a Dubai operating office — directly relevant to a Gulf-based, Arabic-first institution.</li>
+      <li><strong>Single unified engineering language (TypeScript)</strong> across mobile, backend, and admin — fewer hand-off defects, faster delivery.</li>
+      <li><strong>Full IP ownership and source-code handover</strong> to the client.</li>
+      <li><strong>Enterprise assurances</strong> — SOC 2 Type II–aligned processes, code escrow option, IP indemnification, and SLA-backed support.</li>
+    </ul>
+
+    <h3><span class="h3-num">2.2</span>Relevant References (Educational &amp; Mobile Systems)</h3>
+    <div class="note">RFP §4 requires references from educational institutions or e-learning platforms. The following are the most relevant projects from our portfolio.</div>
+    <div class="feature">
+      <div class="feature-head">
+        <span class="ft-title">Abwaab — EdTech / E-Learning Platform</span>
+        <span class="ft-tag">Most Relevant Reference</span>
+      </div>
+      <div class="feature-body">
+        <p class="lead">MENA's leading EdTech platform for grades 7–12, built end-to-end (web + mobile + DevOps) by an <strong>8-person Increments Inc. team</strong>. Curriculum-aligned across <strong>6 countries including Saudi Arabia and Oman</strong> — with live class streaming, interactive whiteboards, and analytics.</p>
+
+        <div class="stats">
+          <div class="stat"><div class="num">2M+</div><div class="lbl">Students</div></div>
+          <div class="stat"><div class="num">12M+</div><div class="lbl">App downloads</div></div>
+          <div class="stat"><div class="num">500K+</div><div class="lbl">Subscriptions sold</div></div>
+          <div class="stat"><div class="num">6</div><div class="lbl">Countries (incl. KSA, Oman)</div></div>
+        </div>
+
+        <div class="barchart">
+          <p class="bc-title">Reported scale</p>
+          <div class="bar-row"><span class="bl">App downloads</span><div class="bar-track"><div class="bar-fill" style="width:100%;">12M+</div></div></div>
+          <div class="bar-row"><span class="bl">Students</span><div class="bar-track"><div class="bar-fill" style="width:40%;">2M+</div></div></div>
+          <div class="bar-row"><span class="bl">Subscriptions</span><div class="bar-track"><div class="bar-fill" style="width:18%;">500K+</div></div></div>
+        </div>
+
+
+        <div class="feature-foot">
+          <strong>Reference contact:</strong> Hamdi Tabbaa, Co-Founder, Abwaab — contact details available on request / under NDA.<br>
+          <em>Reference: incrementsinc.com/projects/abwaab</em>
+        </div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-head">
+        <span class="ft-title">Zyura — AI-Powered Medical Learning Platform</span>
+        <span class="ft-tag">EdTech · AI · Medical</span>
+      </div>
+      <div class="feature-body">
+        <p class="lead">A medical learning platform (<a href="https://zyura-e.com">zyura-e.com</a>) for medical, nursing, dental, pharmacy, and allied-health students and professionals — combining AI with expert-developed content.</p>
+        <p>Increments Inc. developed its flagship module, <strong>Digital Twin</strong> (<a href="https://digitaltwin.zyura-e.com">digitaltwin.zyura-e.com</a>) — an <strong>AI-powered clinical simulation engine</strong> that creates a real-time physiological digital twin of a patient for practising emergency medicine, cardiology, and critical-care scenarios, with personalized content based on simulation performance.</p>
+        <div class="feature-foot">
+          The live product carries our attribution in its footer: <strong>"Developed by Increments Inc."</strong> — demonstrating advanced AI / simulation engineering for medical education.
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>Md Shafiq delivered good work on this development project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Md Shafiq and will likely have additional jobs for him in the future.</p>
+      <div class="by"><span class="nm">Dr. Yousif Sharaf</span><span class="rl">Bahrain — Zyura Medical LMS</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head">
+        <span class="ft-title">Freeletics — AI Fitness App</span>
+        <span class="ft-tag">HealthTech · Mobile</span>
+      </div>
+      <div class="feature-body">
+        <p class="lead">AI-powered fitness app where Increments Inc. delivered <strong>Android development, performance optimization, and feature engineering</strong> — demonstrating large-scale, high-performance native mobile delivery.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">54M+</div><div class="lbl">Users</div></div>
+          <div class="stat"><div class="num">175</div><div class="lbl">Countries</div></div>
+          <div class="stat"><div class="num">10</div><div class="lbl">Languages</div></div>
+          <div class="stat"><div class="num">#1</div><div class="lbl">Health &amp; Fitness, Europe</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head">
+        <span class="ft-title">SokkerPro 2.0 — Soccer Analytics App</span>
+        <span class="ft-tag">Sports · Real-time</span>
+      </div>
+      <div class="feature-body">
+        <p class="lead">Real-time soccer live-score &amp; analytics app, <strong>built ground-up</strong> by Increments Inc. — demonstrating real-time, data-heavy mobile delivery with live scores and AI predictions.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">500K+</div><div class="lbl">Downloads</div></div>
+          <div class="stat"><div class="num">PBar</div><div class="lbl">Proprietary AI algorithm</div></div>
+          <div class="stat"><div class="num">Real-time</div><div class="lbl">Live scores</div></div>
+          <div class="stat"><div class="num">AI</div><div class="lbl">Match predictions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">Primary educational reference: <strong>Hamdi Tabbaa, Co-Founder, Abwaab</strong> — full contact details available on request / under NDA. Additional client references available on request.</div>
+  </section>
+
+  <!-- 3 TECHNICAL -->
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Technical Approach &amp; Technologies</h2></div>
+    <p>Our technical approach maps every RFP requirement to a concrete, justified technology decision. The platform is a <strong>pnpm monorepo</strong> with three deployable applications sharing a single type-safe contract layer (<code>@bra/types</code>), which guarantees the mobile app, admin console, and API never drift out of sync.</p>
+
+    <h3><span class="h3-num">3.1</span>Architecture Overview</h3>
+    <ul>
+      <li><strong>Learner Mobile App</strong> — native (iOS + Android), the primary learner touchpoint.</li>
+      <li><strong>Admin Console</strong> — responsive web application for staff and coordinators to run the full operation, including <strong>Instructor Management</strong> (instructor profiles, invitation workflow, fees percentage, course assignment) and <strong>instructor dashboards</strong> showing performance metrics, per RFP §2.2. Access is governed by Role-Based Access Control (dashboards per role, View-Own-Records).</li>
+      <li><strong>API Backend</strong> — a single secure API serving both clients, backed by PostgreSQL and Redis.</li>
+    </ul>
+    <p>A full architecture diagram is provided in <a href="#sb">Appendix B</a>.</p>
+
+    <h3><span class="h3-num">3.2</span>Full Technology Stack</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mobile App</strong></td><td>React Native (Expo SDK 52, Bare Workflow), TypeScript, Zustand + React Query, React Navigation 7, NativeWind</td><td>One TS team covers all layers; OTA updates; ~25–35 MB Hermes build keeps us under the 45 MB limit</td></tr>
+        <tr><td><strong>Video</strong></td><td>VdoCipher React Native SDK</td><td>Retains BRA's existing VdoCipher library as mandated (RFP §2.4)</td></tr>
+        <tr><td><strong>Biometric Sign-in</strong></td><td>react-native-biometrics, react-native-keychain</td><td>Fulfils the biometric sign-in required in RFP §2.1 — <strong>Face ID / Touch ID on iOS and fingerprint / face unlock on Android</strong> (via the native BiometricPrompt API), so every device's available biometric is covered. A convenience layer for fast re-login on frequent course access (paired with device-association limits); secure token storage in iOS Keychain / Android Keystore</td></tr>
+        <tr><td><strong>Localization</strong></td><td>i18next + react-i18next, I18nManager</td><td>Dynamic Arabic (RTL) / English (LTR) toggle without losing screen state</td></tr>
+        <tr><td><strong>Push</strong></td><td>Firebase Cloud Messaging (FCM)</td><td>Notification pushes</td></tr>
+        <tr><td><strong>Admin Console</strong></td><td>SvelteKit 2 + Svelte 5, Tailwind CSS 4, TanStack tables, ECharts</td><td>Responsive desktop/mobile, bilingual, fast data grids for financial/audit views</td></tr>
+        <tr><td><strong>API Backend</strong></td><td>NestJS (Node.js 22 LTS), TypeScript strict</td><td>Modular, DI-based API framework; single secure API surface; 222 endpoints across 16 modules</td></tr>
+        <tr><td><strong>ORM / Database</strong></td><td>Prisma 6 + PostgreSQL 17 (74 models, 26 enums, 183 indexes)</td><td>Kuwaiti Dinar stored at Decimal(10,3) precision for installment accuracy</td></tr>
+        <tr><td><strong>Auth</strong></td><td>JWT (jose, HS256) — 15m access / 30d refresh; OTP via Unifonic (SMS + WhatsApp)</td><td>Token-based API encryption; OTP delivery as required</td></tr>
+        <tr><td><strong>Cache / Queue</strong></td><td>Redis 7</td><td>Sessions, rate limiting, OTP store, job queues</td></tr>
+        <tr><td><strong>Cloud</strong></td><td>AWS me-south-1 (Bahrain)</td><td>Lowest latency to Kuwait (~15–25 ms); Multi-AZ RDS underpins the 99.5% uptime SLA</td></tr>
+        <tr><td><strong>Payments</strong></td><td>UPayments (Local Provider)</td><td>Kuwaiti payment gateway supporting KNET, Visa/Mastercard, Apple Pay, Google Pay &amp; Samsung Pay; offers card-saving, recurring/subscription billing, a refund API, white-labeled (embedded) checkout, and a merchant dashboard with detailed reporting</td></tr>
+        <tr><td><strong>CDN (video)</strong></td><td>VdoCipher (existing)</td><td>Continuity per RFP §2.4</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>Technology note.</strong> NestJS provides a modular, DI-based architecture for a maintainable 222-endpoint API. Payment gateway (UPayments) and OTP provider (Unifonic vs. Msegat) will be finalized against BRA's existing banking and messaging relationships during discovery.</div>
+
+    <h3><span class="h3-num">3.3</span>RFP Compliance — How Each Hard Requirement Is Met</h3>
+    <div class="tw"><table>
+      <thead><tr><th>RFP requirement</th><th>Our solution</th></tr></thead>
+      <tbody>
+        <tr><td>App package ≤ 45 MB on initial download</td><td>React Native + Hermes engine → ~25–35 MB; asset streaming, no bundled media</td></tr>
+        <tr><td>Cold launch ≤ 2 seconds; animated loader on async work</td><td>Hermes precompiled bytecode, lazy routes, mandatory animated loading indicator on every async transaction</td></tr>
+        <tr><td>iOS 13+ / Android 8+; phone + tablet</td><td>React Native min-target config; responsive layouts tested across phone &amp; tablet aspect ratios</td></tr>
+        <tr><td>Dynamic AR↔EN toggle without resetting screen state</td><td>i18next runtime locale + I18nManager RTL flip with state preserved in memory</td></tr>
+        <tr><td>Token-based API encryption</td><td>JWT (HS256) access/refresh tokens over TLS; signed, short-lived access tokens</td></tr>
+        <tr><td>Content gated to authenticated, active learners only</td><td>Auth middleware on every content route; VdoCipher OTP-based playback tokens</td></tr>
+        <tr><td>OTP via SMS/WhatsApp; Face ID; device-association limits</td><td>Unifonic SMS+WhatsApp OTP; biometric sign-in; device registry with configurable per-country limits</td></tr>
+        <tr><td>Installments, promo codes, coordinator referral earnings</td><td>Dedicated Order / InstallmentPayment / Coupon / Coordinator models with running-balance financial grid</td></tr>
+        <tr><td>RBAC, soft-delete, full audit trail (admin)</td><td>Role-permission matrix; soft-delete on all records; immutable audit log capturing user, type, date/time, action, and before/after change</td></tr>
+        <tr><td>App Store/Play business-account migration + D-U-N-S</td><td>Phased migration plan (§6, §8) including D-U-N-S registration</td></tr>
+        <tr><td>Minimum 99.5% system availability</td><td>AWS Multi-AZ RDS, health checks, monitoring &amp; alerting; defined SLA (§13)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="h3-num">3.4</span>Security Architecture</h3>
+    <ul>
+      <li><strong>Authentication:</strong> JWT short-lived access + rotating refresh tokens; OTP (SMS/WhatsApp) for sign-up &amp; password reset; biometric sign-in; device-association limits per country policy.</li>
+      <li><strong>Authorization:</strong> Role-Based Access Control with granular permissions (Add / Edit / View / Delete / View-Own-Records), dashboards per role.</li>
+      <li><strong>Data protection:</strong> Encrypted database storage, TLS in transit, soft-delete for recoverable records, session-timeout handling.</li>
+      <li><strong>Auditability:</strong> Complete audit trail — every create/update/delete/sign-in/sign-out recorded with user, user type, timestamp, action type, and the from/to change.</li>
+      <li><strong>Content protection:</strong> VdoCipher DRM streaming; catalog, media, and flows fully gated behind authentication.</li>
+    </ul>
+
+    <h3><span class="h3-num">3.5</span>Core Functional Modules</h3>
+    <p>Derived from our 16-module API map (222 endpoints) and the 74-model data schema:</p>
+    <ul>
+      <li>Auth &amp; Security, Admin Dashboard &amp; KPIs, System Settings</li>
+      <li>RBAC &amp; Admin Users, Country Management</li>
+      <li>Universities / Colleges / Majors / Semesters, Instructors</li>
+      <li>Courses &amp; Materials (VdoCipher upload, metadata, preview, analytics, file replacement)</li>
+      <li>Packages (bundled courses, flexible pricing)</li>
+      <li>Learner Management (profiles, approval workflow, device info, financial grid)</li>
+      <li>Orders, Payments &amp; Installments, Cart &amp; Checkout (mobile)</li>
+      <li>Coordinators (referral incentives, earnings, conversion tracking)</li>
+      <li>Marketing (coupons, learner targeting), Push Notifications</li>
+      <li><strong>Instructor Management</strong> (instructor profiles, invitation workflow, fees %, course assignment, instructor performance dashboards — per RFP §2.2)</li>
+      <li>Reports, Learner Mobile App</li>
+    </ul>
+  </section>
+
+  <!-- 4 GOVERNANCE -->
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Project Governance</h2></div>
+    <h3><span class="h3-num">4.1</span>Communication &amp; Reporting</h3>
+    <ul>
+      <li><strong>Single point of contact (SPOC)</strong> on each side (Increments Inc. PM ↔ BRA Project Owner).</li>
+      <li><strong>Weekly status report</strong> (progress, completed items, next sprint, risks, decisions needed) and a weekly sync call.</li>
+      <li>Shared project board for real-time visibility; direct Slack/Teams channel for day-to-day coordination.</li>
+    </ul>
+    <h3><span class="h3-num">4.2</span>Change Management</h3>
+    <p>Because the detailed RFD is shared only post-NDA, a disciplined change process is essential:</p>
+    <ul>
+      <li>Baseline scope = this proposal + the RFD (once received).</li>
+      <li>Any new requirement is logged, impact-assessed (scope/time/cost), and approved in writing before work begins.</li>
+      <li>Minor clarifications are absorbed; material scope changes follow a formal Change Request with a quote.</li>
+    </ul>
+    <h3><span class="h3-num">4.3</span>Risk Register (initial)</h3>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>VdoCipher account access / API keys delayed</td><td>Med</td><td>High</td><td>Request credentials at kickoff; mock playback layer until live</td></tr>
+        <tr><td>R2</td><td>App Store / Play business-account migration &amp; D-U-N-S delay</td><td>Med</td><td>High</td><td>Start D-U-N-S registration in week 1; parallel-run old app</td></tr>
+        <tr><td>R3</td><td>RFD introduces scope beyond this proposal</td><td>Med</td><td>Med</td><td>Change-management process; explicit baseline</td></tr>
+        <tr><td>R4</td><td>Payment gateway / bank onboarding (KNET) lead time</td><td>Med</td><td>Med</td><td>Initiate merchant onboarding early; sandbox-first</td></tr>
+        <tr><td>R5</td><td>Content/branding assets not ready for UAT</td><td>Low</td><td>Med</td><td>Asset checklist issued at kickoff</td></tr>
+        <tr><td>R6</td><td>Bilingual (RTL) edge-case defects</td><td>Med</td><td>Low</td><td>RTL test matrix; native Arabic QA pass</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 5 METHODOLOGY -->
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Implementation Methodology</h2></div>
+    <p>We deliver using <strong>Agile / Scrum</strong> with fixed-length sprints (2 weeks), each ending in a demonstrable increment.</p>
+    <ul>
+      <li><strong>Ceremonies:</strong> sprint planning, daily async stand-up, sprint review/demo, retrospective.</li>
+      <li><strong>Definition of Done:</strong> code reviewed, automated tests passing, deployed to staging, documented.</li>
+      <li><strong>Engineering practices:</strong> trunk-based development with PR review, CI/CD pipelines (GitHub Actions + Expo EAS), automated testing, and environment promotion (Dev → Staging → Production).</li>
+      <li><strong>Implementation order</strong> follows the dependency-sequenced sprint plan: foundation &amp; auth first, then academic structure, courses/materials, commerce (orders/installments), coordinators/marketing, reports, and the mobile learner experience, with hardening and migration last.</li>
+    </ul>
+  </section>
+
+  <!-- 6 PROJECT PLAN -->
+  <section id="s6">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Project Plan</h2></div>
+    <div class="note">The project runs across <strong>8 two-week sprints (23 Jun → 12 Oct 2026)</strong>, targeting mid-October delivery — with dedicated sprints for UAT and for transition/go-live. The phases below map onto that sprint schedule — see the sprint-by-sprint breakdown and payment plan in §12.2.</div>
+    <div class="tw"><table>
+      <thead><tr><th>Phase</th><th>Key activities</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Discovery &amp; NDA</strong></td><td>NDA signing, RFD review, access provisioning, final tech confirmations, D-U-N-S registration started</td><td>Confirmed scope baseline, project charter</td></tr>
+        <tr><td><strong>2. UI/UX Design</strong></td><td>Vendor-owned custom UI/UX (bilingual, minimalist white/gray per RFP), design system, prototype review</td><td>Approved designs</td></tr>
+        <tr><td><strong>3. Backend &amp; Admin Build</strong></td><td>API (16 modules), database, RBAC, audit trail, admin console</td><td>Working admin console + API on staging</td></tr>
+        <tr><td><strong>4. Mobile App Build</strong></td><td>Learner app, auth/OTP/biometric, catalog, cart, checkout/installments, VdoCipher playback, bilingual toggle</td><td>Working mobile app on staging</td></tr>
+        <tr><td><strong>5. Integration &amp; Hardening</strong></td><td>Payments, push, performance tuning (≤2s / ≤45MB), security pass</td><td>Release-candidate build</td></tr>
+        <tr><td><strong>6. UAT</strong></td><td>Client acceptance testing, defect resolution, sign-off</td><td>Signed UAT acceptance</td></tr>
+        <tr><td><strong>7. Transition &amp; Deployment</strong></td><td>Business-account migration, App Store profile refresh, phased parallel rollout, production go-live</td><td>Live in production</td></tr>
+        <tr><td><strong>8. Warranty &amp; Handover</strong></td><td>Documentation, training, source-code &amp; access handover, warranty support begins</td><td>Project closure</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 7 TEAM -->
+  <section id="s7">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Team Structure</h2></div>
+    <p>A dedicated cross-functional team, scaled to the engagement:</p>
+    <div class="tw"><table>
+      <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Project Manager / SPOC</strong></td><td>Planning, reporting, client communication, risk &amp; change management</td></tr>
+        <tr><td><strong>UI/UX Designer</strong></td><td>Custom bilingual design system &amp; screens (RFP requires vendor-owned UI/UX)</td></tr>
+        <tr><td><strong>Mobile Engineer(s) — React Native</strong></td><td>Learner app, VdoCipher, biometric, RTL/LTR</td></tr>
+        <tr><td><strong>Backend Engineer(s) — NestJS/Prisma</strong></td><td>API (16 modules), auth/security, payments, audit trail</td></tr>
+        <tr><td><strong>Frontend Engineer(s) — SvelteKit</strong></td><td>Admin console</td></tr>
+        <tr><td><strong>QA Engineer</strong></td><td>Test plans, automation, performance &amp; security testing, RTL/Arabic QA</td></tr>
+        <tr><td><strong>DevOps Engineer</strong></td><td>CI/CD, AWS infrastructure, monitoring, deployment</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">Named team members, CVs, and exact headcount available on request and confirmed at contracting. Org chart and escalation path: Engineers → PM → CEO (MD. Shafiqul Islam) for executive escalation.</div>
+  </section>
+
+  <!-- 8 VENDOR -->
+  <section id="s8">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Vendor Responsibilities</h2></div>
+    <p>Increments Inc. will:</p>
+    <ul>
+      <li>Design <strong>custom, vendor-owned UI/UX</strong> (the referenced prototype is not approved; we provide our own designs per RFP note).</li>
+      <li>Build, test, and deliver the <strong>Learner Mobile App</strong> (iOS + Android) and the <strong>responsive Admin Console</strong>.</li>
+      <li>Implement all functional modules, security, RBAC, audit trail, payments, installments, coupons, and coordinator referral logic.</li>
+      <li>Integrate and retain <strong>VdoCipher</strong>; integrate the agreed payment gateway and OTP provider.</li>
+      <li>Meet all stated performance, size, compatibility, and security requirements.</li>
+      <li>Execute the <strong>transition &amp; deployment</strong> plan: business-account migration, D-U-N-S registration, App Store profile refresh, phased parallel rollout with backward compatibility.</li>
+      <li>Provide complete editable documentation, training, source code, and all access credentials.</li>
+      <li>Provide a free warranty period and ongoing support per the SLA.</li>
+    </ul>
+  </section>
+
+  <!-- 9 CLIENT -->
+  <section id="s9">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Client (BRA) Responsibilities</h2></div>
+    <p>To ensure on-time delivery, BRA will provide:</p>
+    <ul>
+      <li>A designated <strong>Project Owner / SPOC</strong> and timely decisions and approvals.</li>
+      <li><strong>VdoCipher account access</strong> and API credentials (RFP §2.4).</li>
+      <li>Cooperation and authority for <strong>App Store / Google Play business-account migration</strong> and D-U-N-S registration (RFP §2.3).</li>
+      <li><strong>Payment-gateway / bank merchant</strong> onboarding information and approvals (UPayments / KNET).</li>
+      <li>The <strong>detailed RFD</strong> post-NDA, plus business rules and operational requirements.</li>
+      <li><strong>Content and branding assets</strong> (course media, logos, copy, screenshots) for UAT and store profiles.</li>
+      <li>Timely <strong>UAT feedback and sign-off</strong> within agreed windows.</li>
+    </ul>
+  </section>
+
+  <!-- 10 DELIVERABLES -->
+  <section id="s10">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Deliverables</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Deliverable</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Final <strong>Learner Mobile Application</strong> — iOS + Android, store-ready</td></tr>
+        <tr><td>2</td><td><strong>Admin Console</strong> — responsive, bilingual, role-based</td></tr>
+        <tr><td>3</td><td><strong>Full source code</strong> + repository access</td></tr>
+        <tr><td>4</td><td><strong>All access requirements</strong> — infrastructure, accounts, credentials</td></tr>
+        <tr><td>5</td><td><strong>System architecture</strong> documentation (editable)</td></tr>
+        <tr><td>6</td><td><strong>Technical specification</strong> (editable)</td></tr>
+        <tr><td>7</td><td><strong>Database design</strong> documentation (74-model schema)</td></tr>
+        <tr><td>8</td><td><strong>API documentation</strong> (222 endpoints, 16 modules)</td></tr>
+        <tr><td>9</td><td><strong>Deployment guides</strong></td></tr>
+        <tr><td>10</td><td><strong>Administrator manual &amp; user guides</strong></td></tr>
+        <tr><td>11</td><td><strong>Security procedures</strong> documentation</td></tr>
+        <tr><td>12</td><td>Training for administrators / staff</td></tr>
+      </tbody>
+    </table></div>
+    <p>All documentation will be delivered in <strong>editable electronic format</strong> and updated to reflect the final production environment prior to project closure (RFP §3.1).</p>
+  </section>
+
+  <!-- 11 UAT -->
+  <section id="s11">
+    <div class="sec-head"><span class="sec-num">11</span><h2>UAT &amp; Acceptance Methodology</h2></div>
+    <ul>
+      <li><strong>Test strategy:</strong> functional testing per module, performance testing (cold launch ≤ 2s, package ≤ 45 MB), security testing, bilingual/RTL testing, and a device-compatibility matrix (iOS 13+, Android 8+, phone + tablet).</li>
+      <li><strong>UAT cycle:</strong> Increments Inc. delivers a release candidate to staging → BRA executes UAT against agreed acceptance criteria → defects logged and triaged by severity (Critical / High / Medium / Low) → fixes delivered → re-test.</li>
+      <li><strong>Acceptance criteria:</strong> all Critical and High defects resolved; performance and security targets met; agreed feature checklist complete.</li>
+      <li><strong>Sign-off:</strong> formal written UAT acceptance by BRA gates production deployment.</li>
+    </ul>
+  </section>
+
+  <!-- 12 PRICING -->
+  <section id="s12">
+    <div class="sec-head"><span class="sec-num">12</span><h2>Services Pricing &amp; Payment Terms</h2></div>
+    <p><strong>Pricing model — Professional (Fixed), Managed Team.</strong> This engagement is offered on our <strong>Professional</strong> tier in fixed mode — a dedicated managed team of <strong>160 hours/month at USD 7,200/month</strong>, inclusive of a dedicated Project Manager, internal QA, and DevOps/CI-CD setup. Work is delivered in 2-week sprints. To deliver this scope to the standard BRA expects — without compressing UAT and deployment into a single rushed sprint — we propose an <strong>8-sprint plan completing by mid-October 2026</strong>, with separate, dedicated sprints for UAT and for transition/go-live.</p>
+
+    <h3><span class="h3-num">12.1</span>Headline Commercials</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Item</th><th>Amount (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly rate (Professional Fixed — 160 hrs/mo)</td><td><strong>$7,200 / month</strong></td></tr>
+        <tr><td>Per-sprint fee (2 weeks = ½ month)</td><td><strong>$3,600 / sprint</strong>, payable in advance at the start of each sprint</td></tr>
+        <tr><td>Project duration</td><td><strong>8 sprints (16 weeks)</strong> — 23 Jun 2026 → 12 Oct 2026</td></tr>
+        <tr class="total-row"><td>Total project fee</td><td>$28,800 (8 × $3,600)</td></tr>
+        <tr><td>Payment currency &amp; method</td><td>USD — direct bank transfer (per agreed invoicing)</td></tr>
+        <tr><td>Taxes / VAT</td><td>Exclusive of any applicable taxes/VAT, charged at actuals if required</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="h3-num">12.2</span>Sprint-wise Advance Payment Schedule</h3>
+    <p>Each sprint begins with an <strong>advance payment</strong> ($3,600) before that sprint's work commences. The first payment also serves as the project kickoff / mobilization payment.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Sprint</th><th>Dates (2026)</th><th>Milestone focus</th><th>Payment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sprint 1</strong></td><td>23 Jun → 06 Jul</td><td>Kickoff, NDA, discovery, architecture, project setup, D-U-N-S started</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 2</strong></td><td>07 Jul → 20 Jul</td><td>UI/UX design system, core backend foundation &amp; auth</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 3</strong></td><td>21 Jul → 03 Aug</td><td>Admin console + API: academic structure, courses &amp; materials</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 4</strong></td><td>04 Aug → 17 Aug</td><td>Commerce: orders, installments (UPayments), coordinators, marketing</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 5</strong></td><td>18 Aug → 31 Aug</td><td>Mobile app: auth/OTP/biometric, catalog, cart, checkout, VdoCipher</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 6</strong></td><td>01 Sep → 14 Sep</td><td>Integration &amp; hardening (≤2s / ≤45MB), security pass, push, reports</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 7</strong></td><td>15 Sep → 28 Sep</td><td>UAT, defect resolution &amp; acceptance sign-off</td><td>$3,600</td></tr>
+        <tr><td><strong>Sprint 8</strong></td><td>29 Sep → 12 Oct</td><td>Transition &amp; deployment, business-account migration, go-live &amp; handover</td><td>$3,600</td></tr>
+        <tr class="total-row"><td colspan="3">Total</td><td>$28,800</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">This 8-sprint timeline targets mid-October 2026 delivery. We have deliberately allocated separate sprints for UAT (Sprint 7) and for transition/go-live (Sprint 8) rather than compressing both into one — this protects quality and reduces deployment risk. Sprint scope is indicative and will be confirmed against the detailed RFD during Sprint 1; should the RFD materially expand scope, additional sprints are billed at the same $3,600/sprint rate via the change-management process (§4.2).</div>
+  </section>
+
+  <!-- 13 SUPPORT -->
+  <section id="s13">
+    <div class="sec-head"><span class="sec-num">13</span><h2>Free Support Period &amp; Ongoing Maintenance Costing</h2></div>
+
+    <h3><span class="h3-num">13.1</span>Free Warranty Period — 3 Months</h3>
+    <p>Following go-live, Increments Inc. provides a <strong>free warranty period of 3 months</strong> (at no cost), covering, per RFP §3.2:</p>
+    <ul>
+      <li>Incident management &amp; bug fixes</li>
+      <li>Security updates</li>
+      <li>Performance monitoring &amp; preventive maintenance</li>
+      <li>Technical assistance</li>
+    </ul>
+
+    <h3><span class="h3-num">13.2</span>Service Level Agreement (SLA)</h3>
+    <ul>
+      <li><strong>Minimum system availability: 99.5%</strong> (underpinned by AWS Multi-AZ infrastructure and monitoring).</li>
+      <li><strong>24/7 maintenance &amp; monitoring coverage</strong> — round-the-clock; the response &amp; resolution targets below apply on a 24/7 basis.</li>
+    </ul>
+    <div class="tw"><table>
+      <thead><tr><th>Severity</th><th>First response</th><th>Target resolution</th></tr></thead>
+      <tbody>
+        <tr><td>Critical (system down)</td><td>Immediate</td><td>30 minutes</td></tr>
+        <tr><td>High</td><td>1 hour</td><td>4 hours</td></tr>
+        <tr><td>Medium</td><td>1 hour</td><td>8 hours</td></tr>
+        <tr><td>Low</td><td>1 hour</td><td>Next security patch / release</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Escalation:</strong> Support engineer → PM → CEO.</li>
+      <li><strong>Channels:</strong> dedicated email / WhatsApp; periodic service reporting (monthly).</li>
+    </ul>
+
+    <h3><span class="h3-num">13.3</span>Long-Term Support &amp; Maintenance — 12 Months</h3>
+    <p>After the free warranty period, Increments Inc. offers a <strong>long-term support &amp; maintenance contract for 12 months at USD 1,000 / month</strong>, covering:</p>
+    <ul>
+      <li>Regular maintenance and related adjustments</li>
+      <li>Version updates to the next LTS (framework / runtime / dependency upgrades)</li>
+      <li>System protection &amp; monitoring on a regular basis</li>
+      <li>24/7 maintenance &amp; monitoring coverage</li>
+      <li>Continued SLA coverage per §13.2</li>
+    </ul>
+    <div class="tw"><table>
+      <tbody>
+        <tr><td><strong>Free warranty</strong></td><td>3 months (included, no cost)</td></tr>
+        <tr><td><strong>Long-term support term</strong></td><td>12 months</td></tr>
+        <tr><td><strong>Long-term support fee</strong></td><td>USD 1,000 / month</td></tr>
+        <tr><td><strong>Coverage</strong></td><td>24/7 maintenance &amp; monitoring</td></tr>
+        <tr><td><strong>Scope</strong></td><td>Regular maintenance, next-LTS version updates, security protection &amp; monitoring, related adjustments</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 14 COMPLIANCE -->
+  <section id="s14">
+    <div class="sec-head"><span class="sec-num">14</span><h2>Compliance &amp; Confidentiality</h2></div>
+    <ul>
+      <li><strong>Compliance:</strong> This proposal is structured per RFP §5 and addresses RFP §4 vendor expectations — proven mobile &amp; LMS experience, educational references, a detailed project plan, compliance with app-size/performance/security requirements, documentation/training/support, and a clear transition &amp; deployment strategy. A full traceability matrix is provided in Appendix A.</li>
+      <li><strong>Confidentiality (RFP §7):</strong> Increments Inc. treats all information in the RFP and forthcoming RFD as strictly confidential, to be used solely for preparing and executing this engagement, and will sign BRA's NDA prior to receiving the detailed requirements.</li>
+    </ul>
+  </section>
+
+  <!-- APPENDIX A -->
+  <section id="sa">
+    <div class="sec-head"><span class="sec-num">A</span><h2>Appendix A — RFP Compliance Traceability</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>RFP section</th><th>Requirement</th><th>Addressed in</th></tr></thead>
+      <tbody>
+        <tr><td>§2.1</td><td>Bilingual mobile app, performance, security, core features</td><td>§3.2, §3.3, §3.5</td></tr>
+        <tr><td>§2.2</td><td>Admin console, RBAC, audit trail, functional modules</td><td>§3.4, §3.5</td></tr>
+        <tr><td>§2.3</td><td>Transition &amp; deployment, business migration, D-U-N-S</td><td>§6, §8</td></tr>
+        <tr><td>§2.4</td><td>CDN — retain VdoCipher</td><td>§3.2</td></tr>
+        <tr><td>§3.1</td><td>Documentation (editable)</td><td>§10</td></tr>
+        <tr><td>§3.2</td><td>SLA &amp; ongoing support, 99.5% uptime</td><td>§13</td></tr>
+        <tr><td>§4</td><td>Vendor expectations &amp; references</td><td>§2, §5, §6</td></tr>
+        <tr><td>§5</td><td>Proposal structure</td><td>Entire document</td></tr>
+        <tr><td>§7</td><td>Confidentiality</td><td>§0, §14</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- APPENDIX B -->
+  <section id="sb">
+    <div class="sec-head"><span class="sec-num">B</span><h2>Appendix B — System Architecture Overview</h2></div>
+    <pre>
+                          +----------------------------+
+                          |      Learner Mobile        |
+                          |  React Native (iOS/Android)|
+                          |  AR (RTL) / EN (LTR)       |
+                          +-------------+--------------+
+                                        | HTTPS / JWT
+        +------------------+            |          +------------------+
+        |   Admin Console  |------------+          |   VdoCipher CDN  |
+        |  SvelteKit (web) |  HTTPS/JWT |          | (existing video) |
+        | + Instructor Mgmt|            |          +---------+--------+
+        +------------------+            |                    |
+                                        v                    |
+                          +----------------------------+     | playback
+                          |   API Backend (NestJS)     |&lt;----+  tokens
+                          |  16 modules / 222 routes   |
+                          +------+--------------+-------+
+                                 |              |
+                       +---------v----+   +-----v---------+
+                       | PostgreSQL 17|   |   Redis 7     |
+                       | (RDS Multi-AZ|   |cache/OTP/queue|
+                       +--------------+   +---------------+
+   External: UPayments (KNET/Visa) . Unifonic (SMS/WhatsApp OTP) . FCM (push)
+   Hosting: AWS me-south-1 (Bahrain) - 99.5% uptime</pre>
+  </section>
+
+</main>
+
+<footer>
+  <img class="crown-sm" src="bra-logo.png" alt="British Royal Academy logo">
+
+  Prepared by <strong>Increments Inc.</strong> &mdash; <a href="mailto:ceo@incrementsinc.com">ceo@incrementsinc.com</a><br>
+  In response to British Royal Academy RFP V1.0 &middot; Strictly confidential
+</footer>
+
+</body>
+</html>
